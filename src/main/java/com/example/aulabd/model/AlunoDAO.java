@@ -1,5 +1,7 @@
 package com.example.aulabd.model;
 
+import java.util.ArrayList;
+
 import javax.sql.DataSource;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,5 +34,14 @@ public class AlunoDAO {
 		jdbc.update(sql, obj);
 	}
 
+	public Aluno mostrarAluno(String uuid){
+		String sql = "SELECT * FROM aluno where id=?::uuid";
+		return Aluno.converter(jdbc.queryForMap(sql,uuid));
+	}
 
+
+	public ArrayList<Aluno> listarAlunos(){
+		String sql = "SELECT * FROM aluno";
+		return Aluno.converterTodos(jdbc.queryForList(sql));
+	}
 }
